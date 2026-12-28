@@ -20,7 +20,7 @@ Antes de ejecutar este proyecto en tu máquina, asegúrate de tener instalado lo
    ```bash
    cd TO-DO
    ```
-3. Abre el archivo appsettings.json y configura la cadena de conexión a tu base de datos MySQL:
+3. En la carpeta `ServerApp`, copia `appsettings.Local.example.json` a `appsettings.Local.json` (está en `.gitignore`, no lo subas) y configura la cadena de conexión a tu base de datos MySQL. También puedes usar la variable de entorno `ConnectionStrings__MySqlConnection`:
    ```json
    {
      "ConnectionStrings": {
@@ -41,7 +41,7 @@ Ejecuta el siguiente comando para crear las migraciones basadas en los modelos d
 dotnet ef migrations add <Nombre>
 ```
 
-Si estás utilizando un contenedor Docker para la base de datos MySQL, asegúrate de tener la conexión adecuada configurada en el archivo appsettings.json.
+Si estás utilizando un contenedor Docker para la base de datos MySQL, asegúrate de tener la conexión adecuada configurada en el archivo appsettings.Local.json.
 
 Luego, aplica las migraciones a la base de datos ejecutando el siguiente comando:
 

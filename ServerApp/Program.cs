@@ -7,13 +7,21 @@ var builder = WebApplication.CreateBuilder(args);
 var config = new ConfigurationBuilder()
     .SetBasePath(Directory.GetCurrentDirectory())
     .AddJsonFile("appsettings.json", optional: false, reloadOnChange: true)
+    .AddJsonFile("appsettings.Local.json", optional: true, reloadOnChange: true)
+    .AddEnvironmentVariables()
     .Build();
+
+var connectionString = config.GetConnectionString("MySqlConnection");
+if (string.IsNullOrWhiteSpace(connectionString))
+{
+    throw new InvalidOperationException(
+        "Falta la cadena de conexión MySqlConnection: copia appsettings.Local.example.json a appsettings.Local.json o define ConnectionStrings__MySqlConnection.");
+}
 
 // Configure database context
 builder.Services.AddDbContext<MyDbContext>(options =>
 {
-    options.UseMySql(config.GetConnectionString("MySqlConnection"),
-        ServerVersion.AutoDetect(config.GetConnectionString("MySqlConnection")));
+    options.UseMySql(connectionString, ServerVersion.AutoDetect(connectionString));
 });
 
 builder.Services.AddCors(options =>
