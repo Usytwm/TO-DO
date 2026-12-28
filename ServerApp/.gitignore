@@ -241,3 +241,6 @@ ServerApp/obj/*
 
 !ServerApp/ImagesRepository/.gitkeep
 !ServerApp/ImagesRepository/photo*
+
+# Configuración local con credenciales
+appsettings.Local.json
